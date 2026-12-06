@@ -28,31 +28,6 @@ description: 袁宝鹏的工程手记，记录训练系统与性能工程中计�
       {% endfor %}
     </div>
   </section>
-  {% assign notes = site.posts | where: 'kind', 'note' %}
-  {% if notes.size > 0 %}
-  <section class="home-section home-notes" aria-labelledby="notes-title">
-    <div class="section-heading">
-      <h2 id="notes-title">对话札记</h2>
-      <a class="text-link" href="{{ '/notes/' | relative_url }}">全部札记 <span aria-hidden="true">→</span></a>
-    </div>
-    <p class="section-note">和 AI 助手聊过、整理后留下来的笔记。</p>
-    <div class="post-list">
-      {% for note in notes limit: 3 %}
-      <article class="post-row">
-        <p class="post-meta">
-          <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: '%Y.%m.%d' }}</time>
-          {% for topic_id in note.topics %}
-          {% assign topic = site.data.note_topics | where: 'id', topic_id | first %}
-          {% if topic %}<a href="{{ '/notes/' | relative_url }}#topic-{{ topic.id }}">{{ topic.name | escape }}</a>{% endif %}
-          {% endfor %}
-        </p>
-        <h3><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
-        {% if note.description %}<p class="post-description">{{ note.description | escape }}</p>{% endif %}
-      </article>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
   <section class="home-section thinking-section" aria-labelledby="thinking-title">
     <div class="section-heading">
       <h2 id="thinking-title">最近在想</h2>

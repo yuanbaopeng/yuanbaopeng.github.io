@@ -18,7 +18,6 @@ ROOT = File.expand_path("..", __dir__)
 SITE = File.join(ROOT, "_site")
 CONFIG = YAML.safe_load_file(File.join(ROOT, "_config.yml"))
 SITE_URL = CONFIG.fetch("url")
-PLACEHOLDER = /待填|__[A-Z]+__/.freeze
 
 @errors = []
 def error(where, message)
@@ -30,11 +29,10 @@ def relative(path)
 end
 
 def front_matter(path)
-  text = File.read(path)
-  match = text.match(/\A---\s*\n(.*?)\n---\s*\n/m)
-  return [nil, text] unless match
+  match = File.read(path).match(/\A---\s*\n(.*?)\n---\s*\n/m)
+  return nil unless match
 
-  [YAML.safe_load(match[1], permitted_classes: [Date, Time]) || {}, match.post_match]
+  YAML.safe_load(match[1], permitted_classes: [Date, Time]) || {}
 end
 
 def blank?(value)
@@ -44,11 +42,9 @@ end
 # --- Sources -----------------------------------------------------------------
 
 articles = Dir.glob(File.join(ROOT, "_posts", "*.{md,markdown}")).sort
-notes = Dir.glob(File.join(ROOT, "notes", "_posts", "*.{md,markdown}")).sort
-topic_ids = YAML.safe_load_file(File.join(ROOT, "_data", "note_topics.yml")).map { |topic| topic["id"] }
 slugs = {}
 
-(articles + notes).each do |path|
+articles.each do |path|
   name = File.basename(path, ".*")
   where = relative(path)
   file_date, slug = name.match(/\A(\d{4}-\d{2}-\d{2})-(.+)\z/)&.captures
@@ -59,7 +55,7 @@ slugs = {}
   error(where, "slug 与 #{slugs[slug]} 重复") if slugs[slug]
   slugs[slug] = where
 
-  data, body = front_matter(path)
+  data = front_matter(path)
   if data.nil?
     error(where, "缺少 front matter")
     next
@@ -67,17 +63,6 @@ slugs = {}
   %w[title date description].each { |key| error(where, "front matter 缺少 #{key}") if blank?(data[key]) }
   if data["date"].is_a?(Time) && data["date"].getlocal("+08:00").strftime("%Y-%m-%d") != file_date
     error(where, "front matter 的 date 与文件名日期不一致")
-  end
-
-  next unless notes.include?(path)
-
-  error(where, "札记的 slug 只能用小写英文、数字和连字符") unless slug.match?(/\A[a-z0-9]+(-[a-z0-9]+)*\z/)
-  topics = Array(data["topics"])
-  error(where, "topics 至少填一个主题 id") if topics.empty?
-  unknown = topics - topic_ids
-  error(where, "topics 含未知主题: #{unknown.join(', ')}（主题表在 _data/note_topics.yml）") if unknown.any?
-  if data.values.any? { |value| value.to_s.match?(PLACEHOLDER) } || body.match?(PLACEHOLDER)
-    error(where, "还有没填完的模板占位（“待填”或 __XXX__）")
   end
 end
 
@@ -178,7 +163,7 @@ if ARGV.include?("--external")
 end
 
 if @errors.empty?
-  puts "检查通过：#{articles.size} 篇文章，#{notes.size} 篇札记，#{documents.size} 个页面。"
+  puts "检查通过：#{articles.size} 篇文章，#{documents.size} 个页面。"
 else
   warn @errors.join("\n")
   warn "\n共 #{@errors.size} 个问题。"
