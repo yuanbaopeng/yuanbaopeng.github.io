@@ -1,13 +1,13 @@
 ---
 layout: default
 title: 关于
-description: 关于袁宝鹏，以及这本慢慢积累的工程手记。
+description: 关于袁宝鹏：十多年研发，方向是 AI Infra 与训练系统架构。
 permalink: /about/
 ---
 
 <div class="site-shell document-page">
   <header class="page-heading about-heading">
-    <div><h1>关于</h1><p class="page-lede">我是袁宝鹏，从事训练系统与性能工程。</p></div>
+    <div><h1>关于</h1><p class="page-lede">我是袁宝鹏，做了十多年研发，方向是 AI Infra 与训练系统架构。</p></div>
     <img class="profile-avatar" src="{{ '/assets/images/avatar.png' | relative_url }}" alt="袁宝鹏的 GitHub 头像" width="88" height="88">
   </header>
   <div class="prose">
@@ -20,7 +20,7 @@ permalink: /about/
     <p>例如，<a href="{% post_url 2026-08-28-training-platform %}">训练任务平台这篇文章</a>是基于公开资料的学习整理，文中的判断是一种分析框架，不代表亲历项目的完整实践。</p>
     <p>有想清楚的部分就记下来，暂时没有结论也没关系。以后如果有想留住的阅读或生活片段，也可以放在这里。</p>
     <h2>联系</h2>
-    <p>如果某篇文章让你想到一个问题，欢迎交流。</p>
-    <div class="contact-links"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+    <p>如果某篇文章让你想到一个问题，欢迎交流。技术讨论、职业方向和面试咨询也都开放，写信到这个 163 邮箱即可。</p>
+    <div class="contact-links"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://x.com/{{ site.x_username }}" target="_blank" rel="noreferrer">X <span aria-hidden="true">↗</span></a></div>
   </div>
 </div>

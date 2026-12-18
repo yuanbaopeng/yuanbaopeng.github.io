@@ -15,4 +15,8 @@
   {%- if jekyll.environment == 'production' and site.google_analytics -%}
     {%- include google-analytics.html -%}
   {%- endif -%}
+  {%- assign goatcounter_code = site.goatcounter_code | strip -%}
+  {%- if goatcounter_code != "" -%}
+    <script data-goatcounter="https://{{ goatcounter_code | escape }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {%- endif -%}
 </head>

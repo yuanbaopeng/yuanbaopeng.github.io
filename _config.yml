@@ -12,6 +12,7 @@ lang: zh-CN
 timezone: Asia/Shanghai
 logo: /favicon.png
 github_username: yuanbaopeng
+x_username: yuanbaopeng
 author:
   name: 袁宝鹏
   url: "https://www.yuanbaopeng.com/about/"
@@ -19,6 +20,11 @@ social:
   name: 袁宝鹏
   links:
     - "https://github.com/yuanbaopeng"
+    - "https://x.com/yuanbaopeng"
+
+# GoatCounter site code: the subdomain in https://<code>.goatcounter.com.
+# Leave empty (or whitespace-only) to omit the script entirely.
+goatcounter_code: ""
 
 # Build settings
 theme: minima
